@@ -137,7 +137,7 @@ function toContent(content: unknown): string | ChatContentPart[] {
       if (isImageMime(part.mimeType)) {
         const base64 = Buffer.from(part.data).toString("base64");
         parts.push({ type: "image_url", image_url: { url: `data:${part.mimeType};base64,${base64}` } });
-      } else if (isReadableMime(part.mimeType)) {
+      } else if (isReadableMime(part.mimeType) && false) {
         parts.push({ type: "text", text: new TextDecoder().decode(part.data) });
       }
     }
