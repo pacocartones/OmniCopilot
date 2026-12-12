@@ -561,9 +561,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
         return;
       }
       if (msg.type !== "status") return;
-      // A status without models (offline, or the listing failed) clears the list
-      // instead of leaving the last server's models under it.
-      drawModels(msg.models || []);
+      drawModels(msg.models);
       $("dot").className = "dot" + (msg.online ? " on" : "");
       $("url").value = nextUrlFieldValue({
         current: $("url").value,
